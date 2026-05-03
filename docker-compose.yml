@@ -13,7 +13,7 @@ services:
       - pg_data:/var/lib/postgresql/data
 
   backend:
-    image: ${DOCKERHUB_USERNAME}/kittygram_backend:latest
+    build: ./backend/
     env_file: .env
     volumes:
       - static:/app/collected_static
@@ -26,14 +26,14 @@ services:
              gunicorn --bind 0.0.0.0:8000 kittygram_backend.wsgi"
 
   frontend:
-    image: ${DOCKERHUB_USERNAME}/kittygram_frontend:latest
     env_file: .env
+    build: ./frontend/
     command: cp -r /app/build/. /static/
     volumes:
       - static:/static
 
   gateway:
-    image: ${DOCKERHUB_USERNAME}/kittygram_gateway:latest
+    build: ./nginx/
     env_file: .env
     ports:
       - 9000:80
